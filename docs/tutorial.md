@@ -62,7 +62,7 @@ The risKg KG module follows a 3-layer model:
 
 3. Verify the database connection:
    ```bash
-   psql -h localhost -U wiski -d riski_agentic -c "SELECT COUNT(*) FROM paper"
+   psql -h localhost -U wiski -d riski_agentic -c 'SELECT COUNT(*) FROM "Paper"'
    ```
 
 ### Step 2: Basic Usage

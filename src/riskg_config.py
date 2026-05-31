@@ -3,7 +3,7 @@ risKg Domain Configuration
 All references should use this domain for global accessibility
 """
 # Base URI for risKg
-RISKG_BASE_URI = "https://riskg.org/ris/"
+RISKG_BASE_URI = "https://ris-ki.de/ris/"
 
 # Concept scheme URIs
 DOC_TYPES_SCHEME = f"{RISKG_BASE_URI}doc-types"

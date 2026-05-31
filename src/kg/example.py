@@ -135,7 +135,7 @@ def example_triple_store():
 
 def example_query_plan():
     """Example for query plan management."""
-    logger.info("=== Example: Query Plan Management ==="""
+    logger.info("=== Example: Query Plan Management ===")
     
     # Connect to the database
     conn = get_db_connection()

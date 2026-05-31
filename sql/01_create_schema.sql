@@ -120,17 +120,17 @@ CREATE TABLE oparl_semantic_mapping (
 CREATE MATERIALIZED VIEW mv_paper_enriched AS
 SELECT
     p.id as paper_id,
-    p.title,
-    p.created_at,
+    p.created,
+    p.name,
     ec.concept_uri as topic_uri,
     c.pref_label as topic_label,
     ec.relation_type,
     st.predicate_uri as additional_predicate,
     st.object_value as predicate_value
-FROM "paper" p
+FROM "Paper" p
 LEFT JOIN entity_concepts ec ON ec.entity_type = 'paper' AND ec.entity_id = p.id
 LEFT JOIN concepts c ON c.uri = ec.concept_uri
-LEFT JOIN semantic_triples st ON st.subject_entity_type = 'paper' AND st.subject_id = p.id;
+LEFT JOIN semantic_triples st ON st.subject_entity_type = 'paper' AND st.subject_entity_id = p.id;
 
 -- Persons with roles and affiliations
 CREATE MATERIALIZED VIEW mv_person_roles AS
@@ -141,12 +141,11 @@ SELECT
     c.pref_label as role_label,
     ec2.concept_uri as organization_uri,
     c2.pref_label as organization_label
-FROM "person" per
+FROM "Person" per
 LEFT JOIN entity_concepts ec ON ec.entity_type = 'person' AND ec.entity_id = per.id AND ec.relation_type = 'ris:role'
 LEFT JOIN concepts c ON c.uri = ec.concept_uri
 LEFT JOIN entity_concepts ec2 ON ec2.entity_type = 'person' AND ec2.entity_id = per.id AND ec2.relation_type = 'org:memberOf'
 LEFT JOIN concepts c2 ON c2.uri = ec2.concept_uri;
 
--- Regular refresh
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_paper_enriched;
-REFRESH MATERIALIZED VIEW CONCURRENTLY mv_person_roles;
+ 
+ 
