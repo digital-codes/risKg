@@ -1,6 +1,7 @@
 # AGENTS.md
 
-**Purpose** – Provide scaffolding and protoype for a custom AI agent in python.
+**Purpose** – Design and prototype for postgres based knowledge information retrieval system using relational 
+and graph based information in python with text based user input and LLM based query generation.
                                                                                             
 ## Language & typing                                                                        
 - Python ≥ 3.12, fully typed (`# type: ignore` only when explicitly justified).             
