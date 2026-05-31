@@ -1,0 +1,40 @@
+# OpenSpec change: Knowledge Graph Setup (kg-setup)
+
+name: kg-setup
+description: Setup knowledge graph architecture for risKg with SKOS-based vocabularies and triple tables
+
+status: draft
+
+# Artifacts (files) for this change
+artifacts:
+  - id: proposal
+    path: openspec/changes/kg-setup/proposal.md
+    type: markdown
+    required: true
+    status: pending
+
+  - id: design
+    path: openspec/changes/kg-setup/design.md
+    type: markdown
+    required: true
+    status: pending
+
+  - id: tasks
+    path: openspec/changes/kg-setup/tasks.md
+    type: markdown
+    required: true
+    status: pending
+
+# Dependencies
+depends_on: []
+required_for: []
+
+# Context (for AI, not shown in output)
+context: |
+  Project: risKg (Knowledge Graph for Ratsinformationssysteme)
+  Tech: Python ≥3.12, PostgreSQL, LLM
+  Goal: Add semantic layer (SKOS vocabularies + triple tables) on top of existing OParl PostgreSQL tables
+  Constraints: Read-only access (wiski/wiski, database riski_agentic), no external packages allowed without approval
+
+# OpenSpec schema
+openspec_version: "1.0"

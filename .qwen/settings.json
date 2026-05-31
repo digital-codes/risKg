@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(psql *)",
+      "Bash(mkdir *)",
+      "Bash(cat)",
+      "Bash(name: *)",
+      "Bash(description: *)",
+      "Bash(status: *)",
+      "Bash(artifacts:)",
+      "Bash(- *)",
+      "Bash(path: *)",
+      "Bash(type: *)",
+      "Bash(required: *)",
+      "Bash(depends_on: *)",
+      "Bash(required_for: *)",
+      "Bash(context:)",
+      "Bash(project:)",
+      "Bash(tech: *)",
+      "Bash(goal: *)",
+      "Bash(on *)",
+      "Bash(constraints: *)",
+      "Bash(no *)",
+      "Bash(openspec_version: *)",
+      "Bash(eof)",
+      "Bash(openspec *)",
+      "Bash(python3 *)",
+      "Bash(echo *)",
+      "Bash(ls *)",
+      "Bash(mv *)",
+      "Bash(sed *)",
+      "Bash(rm *)",
+      "Bash(grep *)"
+    ]
+  },
+  "$version": 4
+}

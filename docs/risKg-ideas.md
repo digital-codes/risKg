@@ -230,7 +230,7 @@ Für RDF/OWL oder auch JSON-LD würde ich das so schneiden:
 Ein pragmatisches Muster wäre:
 
 ```turtle
-@prefix ex: <https://example.org/ris/> .
+@prefix ex: <https://ris-ki.de/ris/> .
 @prefix oparl: <https://oparl.org/ontology/> .   # fiktiver Namespace für eigenes Mapping
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -403,7 +403,7 @@ CREATE TABLE uri_mappings (
 3.1 Externe Referenzontologien (Priorisiert)
 OntologieURI-NamespaceVerwendungszweckStatusDCAT-APhttp://www.w3.org/ns/dcat#Katalog-Metadaten⭐ Priorität 1Dublin Core Termshttp://purl.org/dc/terms/Allgemeine Metadaten⭐ Priorität 1FOAFhttp://xmlns.com/foaf/0.1/Personen⭐ Priorität 1W3C ORGhttp://www.w3.org/ns/org#Organisationen/Körperschaften⭐ Priorität 1GND (DNB)https://d-nb.info/standards/elementset/gnd#Normierte Entitäten⭐ Priorität 2EU Vocabularieshttp://publications.europa.eu/resource/authority/Kontrollierte Listen⭐ Priorität 2Schema.orghttp://schema.org/Allgemeine Begriffe⭐ Priorität 2OWL Timehttp://www.w3.org/2006/time#Zeitangaben⭐ Priorität 3SKOShttp://www.w3.org/2004/02/skos/core#Vokabular-Struktur⭐ Priorität 1
 3.2 Lokale Domänenontologie (Erweiterbar)
-Namespace: https://example.org/ris/ontology#
+Namespace: https://ris-ki.de/ris/ontology#
 
 Klassen:
 ├── ris:DocumentType (Fachtyp)
@@ -434,11 +434,11 @@ Klassen:
 3.3 Initialer SKOS-Aufbau (Konzeptpläne)
 -- Konzept-Schemata initialisieren
 INSERT INTO concept_schemes (uri, title, description, language) VALUES
-('https://example.org/ris/doc-types', 'RIS Dokumententypen', 'Fachliche Typen von Ratsdokumenten', 'de'),
-('https://example.org/ris/content-categories', 'RIS Inhaltskategorien', 'Thematische Einordnung von Ratsinhalten', 'de'),
-('https://example.org/ris/file-roles', 'RIS Dateirollen', 'Rollen von Dateien innerhalb von Dokumenten', 'de'),
-('https://example.org/ris/procedure-types', 'RIS Verfahrenstypen', 'Art des parlamentarischen Verfahrens', 'de'),
-('https://example.org/ris/decision-status', 'RIS Beschlussstatus', 'Status von Entscheidungen/Vorlagen', 'de');
+('https://ris-ki.de/ris/doc-types', 'RIS Dokumententypen', 'Fachliche Typen von Ratsdokumenten', 'de'),
+('https://ris-ki.de/ris/content-categories', 'RIS Inhaltskategorien', 'Thematische Einordnung von Ratsinhalten', 'de'),
+('https://ris-ki.de/ris/file-roles', 'RIS Dateirollen', 'Rollen von Dateien innerhalb von Dokumenten', 'de'),
+('https://ris-ki.de/ris/procedure-types', 'RIS Verfahrenstypen', 'Art des parlamentarischen Verfahrens', 'de'),
+('https://ris-ki.de/ris/decision-status', 'RIS Beschlussstatus', 'Status von Entscheidungen/Vorlagen', 'de');
 
 4. Integration mit Bestehenden Tabellen
 4.1 Mapping-Tabelle (OParl-Entitäten → Semantische Schicht)
@@ -506,7 +506,7 @@ AufgabeBeschreibungErfolgskriteriumDCAT-AP ExportRDF/Turtle für Open DataValidi
 
 6. Vokabular-Details (Initial)
 6.1 Dokumententypen (SKOS)
-Scheme: https://example.org/ris/doc-types
+Scheme: https://ris-ki.de/ris/doc-types
 
 Konzepte:
 ├── ris:Vorlage (prefLabel: "Vorlage")
@@ -522,7 +522,7 @@ Konzepte:
 └── ris:Mitteilung (prefLabel: "Mitteilung")
 
 6.2 Inhaltskategorien (SKOS)
-Scheme: https://example.org/ris/content-categories
+Scheme: https://ris-ki.de/ris/content-categories
 
 Konzepte (hierarchisch):
 ├── ris:Verwaltung
@@ -544,7 +544,7 @@ Konzepte (hierarchisch):
     └── ris:Naturschutz
 
 6.3 Dateirollen (SKOS)
-Scheme: https://example.org/ris/file-roles
+Scheme: https://ris-ki.de/ris/file-roles
 
 Konzepte:
 ├── ris:Hauptdokument
@@ -587,7 +587,7 @@ INSERT INTO uri_mappings (local_uri, external_uri, mapping_type) VALUES
       "entity_type": "paper",
       "filters": [
         {"property": "title", "operator": "contains", "value": "Fahrrad"},
-        {"property": "concept_uri", "operator": "equals", "value": "https://example.org/ris/content-categories#Mobilität"}
+        {"property": "concept_uri", "operator": "equals", "value": "https://ris-ki.de/ris/content-categories#Mobilität"}
       ]
     }
   ],
