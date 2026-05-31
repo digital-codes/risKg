@@ -435,3 +435,16 @@ query_plan = {
         "max_depth": 3,
     }
 }
+
+
+
+
+# Postgres 
+sudo -u postgres psql
+postgres=# \c riski_agentic
+postgres=# ALTER DEFAULT PRIVILEGES FOR ROLE riski IN SCHEMA public GRANT SELECT ON TABLES TO wiski;
+postgres=# GRANT SELECT ON ALL TABLES IN SCHEMA public TO wiski;
+postgres=# GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO wiski;
+postgres=# 
+\q
+

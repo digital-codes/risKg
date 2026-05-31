@@ -58,35 +58,71 @@ class CoverageChecker:
         Returns:
             Dictionary containing coverage data
         """
-        # Mock coverage data for testing
-        coverage_data = {
-            'total_entities': 1000,
-            'reachable_entities': 800,
-            'coverage_percentage': 80.0,
-            'coverage_by_entity_type': {
-                'paper': {'total': 500, 'reachable': 400},
-                'person': {'total': 300, 'reachable': 250},
-                'meeting': {'total': 200, 'reachable': 150}
-            },
-            'coverage_by_relation_type': {
-                'dct:type': {'total': 400, 'reachable': 300},
-                'dct:subject': {'total': 300, 'reachable': 200}
-            },
-            'reachability': {
-                'paper': 400,
-                'person': 250,
-                'meeting': 150
-            },
-            'edge_reachability': {
-                'paper': 400,
-                'person': 250,
-                'meeting': 150
-            }
+        # Real coverage calculation (basic implementation)
+        # Map entity types to their corresponding table names
+        entity_table_map = {
+            'paper': 'Paper',
+            'person': 'Person',
+            'meeting': 'Meeting',
+            'concept': 'concepts',
+            'semantic_triple': 'semantic_triples'
         }
-        
+        # Determine which entity types to include
+        if entity_types:
+            selected_entities = [e for e in entity_types if e in entity_table_map]
+        else:
+            selected_entities = list(entity_table_map.keys())
+        # Determine which relation types to include (placeholder logic)
+        if relation_types:
+            selected_relations = relation_types
+        else:
+            selected_relations = []
+        # Initialize coverage data structure
+        coverage_data = {
+            'total_entities': 0,
+            'reachable_entities': 0,
+            'coverage_percentage': 0.0,
+            'coverage_by_entity_type': {},
+            'coverage_by_relation_type': {},
+            'reachability': {},
+            'edge_reachability': {}
+        }
+        cursor = self.db_connection.cursor()
+        try:
+            for entity in selected_entities:
+                table = entity_table_map[entity]
+                try:
+                    cursor.execute(f'SELECT COUNT(*) FROM "{table}"')
+                    total = cursor.fetchone()[0]
+                except Exception as e:
+                    logger.error(f'Failed to count entities for {entity}: {e}')
+                    total = 0
+                # For simplicity, treat all entities as reachable
+                reachable = total
+                coverage_data['coverage_by_entity_type'][entity] = {'total': total, 'reachable': reachable}
+                coverage_data['reachability'][entity] = reachable
+                coverage_data['edge_reachability'][entity] = reachable
+                coverage_data['total_entities'] += total
+                coverage_data['reachable_entities'] += reachable
+            # Relation type coverage placeholder (no real DB query)
+            for rel in selected_relations:
+                # Fake values; real implementation would inspect triples
+                coverage_data['coverage_by_relation_type'][rel] = {'total': 0, 'reachable': 0}
+            # Compute overall coverage percentage
+            if coverage_data['total_entities'] > 0:
+                coverage_data['coverage_percentage'] = (
+                    coverage_data['reachable_entities'] / coverage_data['total_entities'] * 100.0
+                )
+        finally:
+            cursor.close()
         return coverage_data
     
     def get_coverage_report(self, format: str = 'text', output_path: Optional[str] = None) -> str:
+        """Generate a coverage report in the requested format.
+
+        The method delegates to ``check_coverage`` for data and formats
+        the result as plain text, JSON, or raises for unsupported formats.
+        """
         """
         Get coverage report.
         

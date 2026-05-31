@@ -4,17 +4,25 @@ schema: spec-driven
 # This is shown to AI when creating artifacts.
 # Add your tech stack, conventions, style guides, domain knowledge, etc.
 # Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  Tech stack: Python3.12+, FastAPI, PostgreSQL, SQLAlchemy
+  We use conventional commits
+  Always write docstrings in Google style
+  Always include type hints in Python code
+  Always use f-strings for string formatting
+  Always follow PEP 8 style guidelines
+  Always write unit tests for new code
+  Never use mocking in unit tests, always use real dependencies, test with synthetic data.
+  Always follow spec-driven development: write the spec first, then implement the code to satisfy the spec.
+  Domain: RAG system for information retrieval and question answering
+
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
 # Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - Keep proposals under 500 words
+    - Always include a "Non-goals" section
+  tasks:
+    - Break tasks into chunks of max 1 hour

@@ -40,8 +40,10 @@ def main():
         sys.exit(1)
     
     try:
+        depth = 10  # Set the depth for coverage checking
+        max_entities = 100000  # Set a limit on the number of entities to check
         # Initialize the coverage checker
-        checker = CoverageChecker(conn)
+        checker = CoverageChecker(conn, max_depth=depth, max_results=max_entities)
         
         # Check coverage for all entities
         coverage_data = checker.check_coverage()
