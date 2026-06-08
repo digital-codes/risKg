@@ -20,15 +20,21 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Import the module components
-from src.kg.vocabulary import VocabularyManager
-from src.kg.query import QueryPlanParser
-from src.kg.triplestore import TripleStore
-from src.kg.migration import MigrationManager
-
+try:
+    from src.kg.vocabulary import VocabularyManager
+    from src.kg.query import QueryPlanParser
+    from src.kg.triplestore import TripleStore
+    from src.kg.migration import MigrationManager
+except ImportError as e:
+    from kg.vocabulary import VocabularyManager
+    from kg.query import QueryPlanParser
+    from kg.triplestore import TripleStore
+    from kg.migration import MigrationManager
+    
 # Database connection
 
-DB_USER = "wiski"
-DB_PWD = "wiski"
+DB_USER = "riski"
+DB_PWD = "riski"
 DB_NAME = "riski_agentic"
 DB_HOST = "localhost"
 
@@ -76,7 +82,7 @@ def example_vocabulary():
     
     # Get a concept
     concept = vocabulary_manager.get_concept("https://ris-ki.de/ris/doc-types#Vorlage")
-    
+    print(json.dumps(concept, indent=2, ensure_ascii=False))
     # Create a vocabulary
     concepts = [
         {
@@ -143,11 +149,39 @@ def example_query_plan():
     # Initialize the query plan parser
     query_parser = QueryPlanParser()
     
-    # Define a query plan
+    # Define a query plan that traverses triples from the paper added in example_triple_store
     query_plan = {
         "query_id": "uuid-v4",
-        "intent": "graph_traversal",
+        "intent": "pattern_match",
+        "start": {
+            "entity_type": "paper",
+            "entity_id": 123
+        },
+        "predicates": ["dct:type"],
         "constraints": {
             "max_depth": 3,
+            "confidence_threshold": 0.8
         }
     }
+    
+    # Parse the query plan
+    parsed_plan = query_parser.parse_query_plan(json.dumps(query_plan))
+    logger.info(f"Parsed query plan: {json.dumps(parsed_plan, indent=2)}")
+    
+    # generate the sql, just for information
+    generated_sql = query_parser.generate_sql(parsed_plan)
+    logger.info(f"Generated SQL: {generated_sql}")
+    
+    # execute sql
+    result = query_parser.execute(json.dumps(parsed_plan))
+    logger.info(f"Query result: {result}")
+    
+    # Close the database connection
+    conn.close()
+    
+if __name__ == "__main__":    
+    example_triple_store()
+    example_query_plan()
+    # example_vocabulary()
+
+    

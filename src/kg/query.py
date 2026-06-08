@@ -71,7 +71,7 @@ class QueryPlanParser:
     def __init__(
         self,
         max_depth: int = 3,
-        max_results: int = 1000,
+        max_results: int = 100,
         timeout_seconds: int = 5
     ):
         """
